@@ -590,3 +590,26 @@ h3 {
 .logo {
   letter-spacing: -1px;
 }
+.stage:has(.spots) {
+  margin-bottom: 142px;
+}
+.spots {
+  bottom: auto;
+  top: calc(100% + 8px);
+  z-index: 2;
+}
+.spots div {
+  flex-basis: 100%;
+  text-align: center;
+}
+.spots a {
+  margin: auto;
+}
+@media (max-width: 850px) {
+  .stage:has(.spots) {
+    margin-bottom: 165px;
+  }
+  .mini {
+    margin-bottom: 12px;
+  }
+}

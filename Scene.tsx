@@ -123,7 +123,7 @@ const views = [
   [0.65, 0.86, 3, 0.12, 3, 0.15],
   [-2, 1, -3, 3.6, 6, 0.42],
 ];
-function build(name: string) {
+function build(name: string, hide: number) {
   let p = new T.Group(),
     animate = (t: number, f: number, v: number) => {};
   if (name === "cafe") {
@@ -151,6 +151,10 @@ function build(name: string) {
     shape(car, cream, 0, 0.32, 1.28, 1.32, 0.12, 0.1, "box");
     let dog = group(p, 0.65, 0.18, 3);
     dog.scale.setScalar(0.65);
+    if (hide) {
+      dog.position.set(hide === 1 ? -1.06 : 1.83, 0.13, -2.5);
+      dog.rotation.y = Math.PI;
+    }
     let wag = bean(dog);
     let swing = group(p, 0.85, 1.88, -2.99);
     for (let i of [-1, 1]) {
@@ -383,13 +387,15 @@ function World({
   v,
   drag,
   active,
+  hide,
 }: {
   name: string;
   v: number;
   drag: React.RefObject<number>;
   active: boolean;
+  hide: number;
 }) {
-  let { p, animate } = useMemo(() => build(name), [name]),
+  let { p, animate } = useMemo(() => build(name, hide), [name, hide]),
     cafe = name === "cafe",
     target = useMemo(() => new T.Vector3(), []),
     state = useRef([0, 0, 0, 0]);
@@ -406,7 +412,9 @@ function World({
   );
   useFrame(({ camera, size, clock }, dt) => {
     let [x, y, z, a, w, h] = cafe
-      ? views[v]
+      ? hide && v === 6
+        ? [hide === 1 ? -1.06 : 1.83, 0.8, -2.5, 3.17, 3.9, 0.2]
+        : views[v]
       : [
           0,
           name === "Pour" ? 0.52 : 0,
@@ -476,6 +484,7 @@ export default function Scene({
     last = useRef<number | null>(null),
     [show, set] = useState(false),
     [v, go] = useState(start),
+    [hide, find] = useState(0),
     [open, toggle] = useState(start === 4);
   useEffect(() => go(start), [start]);
   useEffect(() => {
@@ -493,6 +502,15 @@ export default function Scene({
     <div className={"stage " + (name === "cafe" ? "town" : "")} ref={ref}>
       <div
         className="world"
+        tabIndex={0}
+        role="group"
+        aria-label={name + " 3D view. Rotate with left and right arrows."}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.stopPropagation();
+            drag.current += e.key === "ArrowLeft" ? -0.25 : 0.25;
+          }
+        }}
         onPointerDown={(e) => {
           last.current = e.clientX;
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -526,7 +544,7 @@ export default function Scene({
                 shadow-normalBias={0.023}
               />
               <Suspense fallback={null}>
-                <World {...{ name, v, drag, active }} />
+                <World {...{ name, v, drag, active, hide }} />
               </Suspense>
             </Canvas>
           )
@@ -547,8 +565,9 @@ export default function Scene({
               aria-label="Reset view"
               onClick={() => {
                 drag.current = 0;
-                go(0);
-                toggle(false);
+                go(start === 4 ? 4 : 0);
+                find(0);
+                toggle(start === 4);
               }}
             >
               <RotateCcw size={16} />
@@ -558,14 +577,15 @@ export default function Scene({
             <div className="spots">
               {stops.slice(1).map((s, i) => (
                 <button
-                  key={s}
+                  key={s === "Bean" && start === 4 ? "Find Bean" : s}
                   className={v === i + 1 ? "selected" : ""}
                   onClick={() => {
                     drag.current = 0;
+                    if (i === 5 && start === 4) find(hide === 1 ? 2 : 1);
                     go(i + 1);
                   }}
                 >
-                  {s}
+                  {s === "Bean" && start === 4 ? "Find Bean" : s}
                 </button>
               ))}
               <div aria-live="polite">
