@@ -17,12 +17,22 @@ import "@fontsource/caveat/latin-700.css";
 import "@fontsource/dm-sans/latin-500.css";
 import "@fontsource/dm-sans/latin-700.css";
 import "./style.css";
-import Scene from "./Scene";
+const Model = React.lazy(() => import("./Scene"));
+function Scene(props: React.ComponentProps<typeof Model>) {
+  return (
+    <React.Suspense fallback={<div className="stage" />}>
+      <Model {...props} />
+    </React.Suspense>
+  );
+}
 import {
   address,
   tel,
   phone,
   hours,
+  opens,
+  closes,
+  mapEmbed,
   zone,
   reviews,
   maps,
@@ -182,7 +192,7 @@ function Visit() {
         </div>
       </div>
       <div>
-        <h3>{time >= "06:30" && time < "19:30" ? "Open now" : "Closed now"}</h3>
+        <h3>{time >= opens && time < closes ? "Open now" : "Closed now"}</h3>
         <p>
           Monday through Sunday
           <br />
@@ -519,7 +529,28 @@ function App() {
         ) : path === "/help" ? (
           <Browse help />
         ) : path === "/visit" ? (
-          <Visit />
+          <>
+            <Visit />
+            <section className="split map">
+              <div>
+                <h3>Getting here</h3>
+                <p>
+                  Find The Hangout Cafe on Gallatin Pike in East Nashville. Grab
+                  a coffee at the drive-through or bring the kids out back to
+                  the playground.
+                </p>
+                <strong>Typical spend • {price}</strong>
+                <Scene name="Location" />
+              </div>
+              <iframe
+                title="The Hangout Cafe on Google Maps"
+                src={mapEmbed}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </section>
+          </>
         ) : path === "/backyard" ? (
           <>
             <Feature type="backyard" />
@@ -571,7 +602,7 @@ schema.textContent = JSON.stringify({
     addressCountry: "US",
   },
   telephone: tel.slice(4),
-  openingHours: "Mo-Su 06:30-19:30",
+  openingHours: "Mo-Su " + opens + "-" + closes,
   geo: {
     "@type": "GeoCoordinates",
     latitude: 36.2292914,

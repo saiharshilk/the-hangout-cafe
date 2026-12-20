@@ -181,6 +181,30 @@ function build(name: string, hide: number) {
       door.rotation.y = v === 1 ? -0.84 : 0;
       counter.position.z = v === 2 ? 2.21 : 1.89;
     };
+  } else if (name === "Location") {
+    shape(p, red, 0, 0.43, 0, 1.12, 1.12, 0.31);
+    const tip = new T.Mesh(
+      new T.ConeGeometry(0.9, 1.55, 36),
+      new T.MeshStandardMaterial({ color: red }),
+    );
+    tip.rotation.z = Math.PI;
+    tip.position.y = -0.72;
+    tip.scale.z = 0.26;
+    p.add(tip);
+    shape(p, cream, 0, 0.41, 0.36, 0.48, 1.08, 0.33, "cup");
+    shape(p, dark, 0, 0.98, 0.36, 0.53, 0.16, 0.52, "cup");
+    shape(p, brown, 0, 0.36, 0.79, 0.16, 0.13, 0.05);
+    for (let i = -1; i <= 1; i++)
+      shape(
+        p,
+        brown,
+        0.16 * i,
+        0.59 - 0.06 * Math.abs(i),
+        0.79,
+        0.06,
+        0.08,
+        0.04,
+      );
   } else if (name === "Bean") {
     let dog = group(p, -0.55, -1, 0),
       wag = bean(dog);

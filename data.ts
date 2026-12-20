@@ -5,7 +5,16 @@ export const address = "4602 Gallatin Pike, Nashville, TN 37216",
     "https://www.google.com/maps/dir/?api=1&destination=36.2292914,-86.7247497",
   reviews =
     "https://www.google.com/maps/place/The+Hangout+Cafe/@36.2292914,-86.7247497,17z/data=!3m1!4b1!4m6!3m5!1s0x8864436d2f2b2ca5:0x7d672df37aefbe7a!8m2!3d36.2292914!4d-86.7247497!16s%2Fg%2F11yypjxtm6",
-  hours = "6:30 AM – 7:30 PM",
+  opens = "06:30",
+  closes = "19:30",
+  mapEmbed =
+    "https://maps.google.com/maps?q=36.2292914,-86.7247497&z=16&output=embed",
+  hours = [opens, closes]
+    .map((t) => {
+      let [h, m] = t.split(":");
+      return (+h % 12 || 12) + ":" + m + (+h >= 12 ? " PM" : " AM");
+    })
+    .join(" – "),
   zone = "America/Chicago",
   rating = "4.7",
   count = 101,

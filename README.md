@@ -20,7 +20,7 @@ Drinks and bakery items use procedural meshes. The pouring shader mixes stream c
 
 ## Content
 
-Edit data.ts for contact links, hours, timezone, reviews link, rating, categories and FAQ tuples. Keep displayed hours synchronized with the Visit comparison and structured data in main.tsx. Add menu names to items under the corresponding group. Keep drinks and notes in matching order. Customize the preview in Scene.tsx and recommendation rules in Browse. Review excerpts in main.tsx were supplied with the brief.
+Edit data.ts for contact links, hours, timezone, reviews link, rating, categories and FAQ tuples. Edit opens and closes in 24-hour time to update the daily schedule and structured data. Add menu names to items under the corresponding group. Keep drinks and notes in matching order. Customize the preview in Scene.tsx and recommendation rules in Browse. Review excerpts in main.tsx were supplied with the brief.
 
 Hours and offerings were cross-checked against [Restaurants10](https://www.restaurants10.com/US/Nashville/1004558862750706/The-Hangout-Caf%C3%A9) and [the ordering listing](https://airbnb.failover.uber.com/store/the-hangout-cafe/71mc4pVgS3WoOx96V9NNPA). Verify daily stock, rose cardamom availability, preparation options, prices, sizes, holiday hours, pet and laptop policies, allergens and ordering directly with staff. Rating and review count are a supplied snapshot. Models are illustrative. Several menu items share model families. The pour is choreographed, with no fluid physics. The building uses simplified window scenes. Large WebGL dependencies can delay the first render.
 
